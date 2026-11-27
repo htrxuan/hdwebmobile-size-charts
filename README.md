@@ -12,7 +12,7 @@ Build size-guide tables and assign each to one or more product categories. A "Si
 
 ## Why this plugin exists
 
-"Product Size Charts for WooCommerce" (≤ 2.4.5) shipped CVE-2025-23991 (CWE-862 Missing Authorization) — no capability check on the chart-config write path.
+The main risk in size-chart plugins is missing authorization (CWE-862) -- no capability check on the chart-config write path.
 
 Closed by construction:
 

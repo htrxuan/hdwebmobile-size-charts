@@ -43,8 +43,7 @@ class HDSC_Admin
 
     /**
      * The ONLY caller of HDSC_Repository::save_charts(). Both the capability check AND the
-     * nonce check run before a single byte of $_POST is read -- the exact gate the vulnerable
-     * competing plugin was missing entirely.
+     * nonce check run before a single byte of $_POST is read.
      */
     public function save_charts()
     {

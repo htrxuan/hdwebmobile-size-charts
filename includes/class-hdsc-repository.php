@@ -10,10 +10,9 @@ if (!defined('ABSPATH')) {
  * The only place size charts are ever written, and the resolver that picks which chart (if
  * any) applies to a given product.
  *
- * CVE-2025-23991 (CWE-862 Missing Authorization) in "Product Size Charts for WooCommerce"
- * (<= 2.4.5): the chart-configuration write path had no capability check at all, letting any
- * authenticated user -- or, depending on how the vulnerable action was wired, an
- * unauthenticated one -- change the store's size charts.
+ * The risk this guards against (CWE-862, Missing Authorization): a chart-configuration write
+ * path with no capability check, letting any user -- possibly even an unauthenticated one --
+ * change the store's size charts.
  *
  * This class closes that by construction: save_charts() is called from exactly one place
  * (HDSC_Admin's settings-save handler), which checks current_user_can('manage_woocommerce')

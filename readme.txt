@@ -1,8 +1,8 @@
 === HDWebmobile Size Charts ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, size chart, size guide, product chart, sizing
-Requires at least: 6.9
+Tags: size chart, size guide, sizing table, clothing size, fit guide
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,20 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add size charts to product categories, with a per-product override. No image upload -- charts are always a plain text table.
+Add size charts to product categories with a per-product override, shown in a popup or tab on the product page as a clean, accessible text table.
 
 == Description ==
 
 HDWebmobile Size Charts lets you build size-guide tables (Size / Bust / Waist / Hips, or whatever columns you choose) and assign each one to one or more product categories. A "Size chart" disclosure appears automatically on matching product pages. Any individual product can override its category's chart from its own Product data panel.
-
-= Security by design =
-A common weakness in size-chart tools is a chart-configuration write path with no capability check (CWE-862, Missing Authorization), letting it be changed by users who should never be able to touch store-wide content.
-
-This plugin closes that by construction:
-
-* **One write path, properly gated.** `HDSC_Repository::save_charts()` is called from exactly one place -- the settings-save handler -- which checks `current_user_can('manage_woocommerce')` **and** a verified nonce before a single field is read.
-* **No image upload, anywhere.** A chart is only ever a table of admin-typed text (column headers and rows). There is nothing file-shaped in this plugin for a write-path bug to touch.
-* **Every value is validated regardless of caller.** Category assignments are checked against real, existing category terms; every cell is sanitised text. A chart with no name, no columns, or no rows is silently skipped rather than guessed at.
 
 = Key Features =
 * Build any number of size charts with your own column headers and rows
@@ -32,7 +23,13 @@ This plugin closes that by construction:
 * No image upload, no JavaScript, no modal library -- a plain, accessible `<details>` disclosure
 * Works on classic and block-based product templates
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Only shop managers can edit charts.**
+* **Text only.** A chart is a table of text you type. There are no image uploads.
+* **Every value checked.** Categories must exist and every cell is cleaned. Incomplete charts are skipped.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Charts are plain text tables only -- no image-based size charts in this version
 * One chart per product (the most specific match: product override, then category)
 * No per-variation charts (e.g. a different chart for a specific colour/size variation)
@@ -45,6 +42,20 @@ If it helps your site, please consider [leaving an honest review on WordPress.or
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-size-charts` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > HDWebmobile > Size Charts** to build your first chart.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+It does not change the Cart or Checkout, so it works with either.
+
+= Will it work with my theme? =
+It works on classic and block-based product templates.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
